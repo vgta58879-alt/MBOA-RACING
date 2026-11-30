@@ -19,6 +19,13 @@ jobs:
           username: ${{ secrets.UNITY_EMAIL }}
           password: ${{ secrets.UNITY_PASSWORD }}
 
+      - name: Show licensing log
+        if: failure()
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:LOCALAPPDATA 'Unity\Unity.Licensing.Client.log'
+          if (Test-Path $log) { Get-Content $log -Tail 60 } else { 'log not found' }
+
       - uses: buildalon/unity-action@v3
         with:
           args: -quit -batchmode -nographics
