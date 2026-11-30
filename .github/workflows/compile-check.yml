@@ -12,8 +12,6 @@ jobs:
       - uses: actions/checkout@v6
 
       - uses: buildalon/unity-setup@v2
-        with:
-          build-targets: Android
 
       - uses: buildalon/activate-unity-license@v2
         with:
@@ -23,6 +21,5 @@ jobs:
 
       - uses: buildalon/unity-action@v3
         with:
-          build-target: Android
           args: -quit -batchmode -nographics
           log-name: Compile-Check
